@@ -7,7 +7,6 @@ from django.contrib.auth.models import User
 class UserRegistrationForm(UserCreationForm):
     email = forms.EmailField(required=False)
 
-
     class meta:
         model = User
         fields = ['username', 'email', 'password1', 'password2']
