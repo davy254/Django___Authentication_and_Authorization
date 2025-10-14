@@ -4,7 +4,7 @@ from .forms import UserRegistrationForm
 
 
 #User registration view
-def register(request):
+def register_view(request):
     if request.method == 'POST':
         form = UserRegistrationForm(request.POST)
         if form.is_valid():
