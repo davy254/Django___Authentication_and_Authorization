@@ -1,5 +1,5 @@
 from django import forms
-from django.contrib.auth.forms import UserCreationForm
+from django.contrib.auth.forms import UserCreationForm,AuthenticationForm
 from django.contrib.auth.models import User
 
 
@@ -18,3 +18,12 @@ class UserRegistrationForm(UserCreationForm):
             for field in self.fields.values():
                 field.widget.attr.update({'class': 'form-control'})
             
+
+
+
+class BootstrapAuthenticationForm(AuthenticationForm):
+    """Authentication form which uses bootstrap CSS."""
+    def __init__(self, *args, **kwargs):
+        super(BootstrapAuthenticationForm, self).__init__(*args, **kwargs)
+        for field in self.fields.values():
+            field.widget.attrs.update({'class': 'form-control'})
