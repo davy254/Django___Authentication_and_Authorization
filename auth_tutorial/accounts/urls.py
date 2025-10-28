@@ -12,7 +12,7 @@ urlpatterns = [
 
      # login and logout views using Django's built-in views
     path('login/', auth_views.LoginView.as_view(template_name='registration/login.html', authentication_form=BootstrapAuthenticationForm), name='login'),
-    path('logout/', auth_views.LogoutView.as_view(), name='logout'),
+    path('logout/', auth_views.LogoutView.as_view(template_name='registration/logout.html'), name='logout'),
 
     # home page - protected view
     path('', login_required(TemplateView.as_view(template_name='home.html')), name='home'),
